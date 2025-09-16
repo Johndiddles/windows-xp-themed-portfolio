@@ -1,26 +1,316 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Windows XP Theme Design System */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Windows XP Luna Theme Colors */
+    --background: 219 95% 95%; /* Classic XP desktop blue */
+    --foreground: 210 10% 20%;
+
+    --desktop: 219 95% 95%;
+    --desktop-foreground: 210 10% 900%;
+
+    /* Window Chrome Colors */
+    --window-chrome: 214 100% 97%;
+    --window-chrome-foreground: 210 10% 20%;
+    --window-title-active: 214 85% 45%;
+    --window-title-active-foreground: 0 0% 100%;
+    --window-title-inactive: 210 15% 75%;
+    --window-title-inactive-foreground: 210 10% 40%;
+
+    /* XP Button Colors */
+    --button-xp: 210 25% 88%;
+    --button-xp-foreground: 210 10% 20%;
+    --button-xp-hover: 210 35% 85%;
+    --button-xp-active: 210 45% 80%;
+
+    /* Start Button & Taskbar */
+    --taskbar: 214 85% 45%;
+    --taskbar-foreground: 0 0% 100%;
+    --start-button: 120 60% 50%;
+    --start-button-foreground: 0 0% 100%;
+
+    /* Content Areas */
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 20%;
+
+    --primary: 214 85% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 25% 88%;
+    --secondary-foreground: 210 10% 20%;
+
+    --muted: 210 15% 92%;
+    --muted-foreground: 210 10% 50%;
+
+    --accent: 39 100% 85%;
+    --accent-foreground: 210 10% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 75%;
+    --input: 0 0% 100%;
+    --ring: 214 85% 45%;
+
+    --radius: 0rem; /* XP had sharp corners mostly */
+
+    /* XP Specific */
+    --xp-border-raised: 210 15% 92%;
+    --xp-border-sunken: 210 15% 65%;
+    --xp-gradient-start: 214 100% 97%;
+    --xp-gradient-end: 214 85% 88%;
+  }
+
+  .dark {
+    /* Windows XP High Contrast Dark Theme */
+    --background: 0 0% 0%; /* Pure black desktop */
+    --foreground: 0 0% 90%;
+
+    --desktop: 0 0% 0%;
+    --desktop-foreground: 0 0% 90%;
+
+    /* Dark Window Chrome */
+    --window-chrome: 0 0% 15%;
+    --window-chrome-foreground: 0 0% 90%;
+    --window-title-active: 0 0% 25%;
+    --window-title-active-foreground: 0 0% 100%;
+    --window-title-inactive: 0 0% 10%;
+    --window-title-inactive-foreground: 0 0% 60%;
+
+    /* Dark XP Buttons */
+    --button-xp: 0 0% 20%;
+    --button-xp-foreground: 0 0% 90%;
+    --button-xp-hover: 0 0% 30%;
+    --button-xp-active: 0 0% 15%;
+
+    /* Dark Taskbar */
+    --taskbar: 0 0% 25%;
+    --taskbar-foreground: 0 0% 90%;
+    --start-button: 0 0% 30%;
+    --start-button-foreground: 0 0% 90%;
+
+    /* Dark Content */
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 90%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 90%;
+
+    --primary: 0 0% 90%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 0 0% 25%;
+    --accent-foreground: 0 0% 90%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 30%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 90%;
+
+    /* Dark XP Specific */
+    --xp-border-raised: 0 0% 30%;
+    --xp-border-sunken: 0 0% 5%;
+    --xp-gradient-start: 0 0% 20%;
+    --xp-gradient-end: 0 0% 10%;
   }
 }
 
+@layer base {
+  /* * {
+    @apply border-border;
+  } */
+
+  /* body {
+    @apply bg-desktop text-desktop-foreground font-mono;
+    font-family: "MS Sans Serif", "Tahoma", sans-serif;
+  } */
+}
+
+@theme {
+  --font-secondary: var(--font-secondary), ui-sans-serif, system-ui;
+  --font-body: var(--font-body), ui-sans-serif, system-ui;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: url("/windowsxp.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-family: var(--font-body);
+}
+
+@layer components {
+  /* Windows XP Window Styles */
+  .window-xp {
+    /* background: linear-gradient(
+      to bottom,
+      hsl(var(--xp-gradient-start)),
+      hsl(var(--xp-gradient-end))
+    ); */
+    border: 3px outset hsl(219, 97%, 46%);
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+  }
+
+  .window-title-bar {
+    /* background: linear-gradient(
+      to bottom,
+      hsl(var(--window-title-active)),
+      hsl(var(--window-title-active) / 0.8)
+    ); */
+    background: hsl(219, 97%, 46%);
+    color: hsl(var(--window-title-active-foreground));
+    border-bottom: 1px solid hsl(var(--border));
+    font-family: var(--font-secondary);
+    font-weight: bold;
+    font-size: 14px;
+    padding: 4px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .window-content {
+    background: hsl(var(--window-chrome));
+    color: hsl(var(--window-chrome-foreground));
+    padding: 8px 8px 8px 20px;
+  }
+
+  /* XP Button Styles */
+  .btn-xp {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--button-xp)),
+      hsl(var(--button-xp) / 0.9)
+    );
+    border: 1px outset hsl(var(--xp-border-raised));
+    color: hsl(var(--button-xp-foreground));
+    padding: 2px 8px;
+    font-size: 11px;
+    font-family: "Tahoma", sans-serif;
+    cursor: pointer;
+    transition: all 0.1s ease;
+  }
+
+  .btn-xp:hover {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--button-xp-hover)),
+      hsl(var(--button-xp-hover) / 0.9)
+    );
+  }
+
+  .btn-xp:active {
+    border: 1px inset hsl(var(--xp-border-sunken));
+    background: hsl(var(--button-xp-active));
+  }
+
+  /* Close Button Style */
+  .btn-xp-close {
+    background: linear-gradient(to bottom, hsl(0 70% 55%), hsl(0 70% 45%));
+    border: 1px outset hsl(var(--xp-border-raised));
+    color: white;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-family: "Tahoma", sans-serif;
+    cursor: pointer;
+    transition: all 0.1s ease;
+  }
+
+  .btn-xp-close:hover {
+    background: linear-gradient(to bottom, hsl(0 70% 45%), hsl(0 70% 35%));
+  }
+
+  .btn-xp-close:active {
+    border: 1px inset hsl(var(--xp-border-sunken));
+    background: hsl(0 70% 30%);
+  }
+
+  /* Start Button Style */
+  .start-button {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--start-button)),
+      hsl(var(--start-button) / 0.8)
+    );
+    border: 1px outset hsl(var(--xp-border-raised));
+    color: hsl(var(--start-button-foreground));
+    padding: 4px 12px;
+    font-weight: bold;
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* Taskbar */
+  .taskbar {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--taskbar)),
+      hsl(var(--taskbar) / 0.9)
+    );
+    border-top: 1px solid hsl(var(--xp-border-raised));
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+  }
+
+  /* Desktop Icons */
+  .desktop-icon {
+    width: 64px;
+    text-align: center;
+    color: hsl(var(--desktop-foreground));
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 2px;
+    transition: background-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .desktop-icon:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .desktop-icon.selected {
+    background: rgba(0, 123, 255, 0.3);
+    border: 1px dotted rgba(0, 123, 255, 0.8);
+  }
+
+  /* Background Classes */
+  .bg-desktop-with-image {
+    background: hsl(var(--desktop));
+    background-image: url("/windowsxp.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* background-size: 100px 100px; */
+    /* background-repeat: repeat; */
+  }
+
+  /* Loading Animation */
+  @keyframes loading-bar {
+    0% {
+      width: 0%;
+    }
+    50% {
+      width: 70%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
 }
